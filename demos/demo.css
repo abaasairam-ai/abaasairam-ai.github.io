@@ -286,3 +286,15 @@ tr.grp{background:var(--surface)} tr.grp td{font-weight:600;font-size:12px}
 .side a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .hint-nav{font-size:11.5px;color:var(--faint);margin:0 0 12px}
 @media(max-width:620px){ .tabs-bar{padding:0 14px} .tab{padding:10px 9px;font-size:12px} }
+
+/* ---------- site frame: navy, cream and gold, to match the portfolio ----------
+   Only the wrapper around each demo is restyled here. The application screens
+   keep their own skins above, because each one is meant to look like the real app. */
+.warn{background:#13233F;border-bottom:3px solid #E7C778;color:#E6EAF2}
+.warn b{color:#E7C778}
+.warn .back{color:#E7C778}
+.page{background:transparent}
+.intro{background:#FFFDF8;border:1px solid #C6C0B0;border-top:3px solid #13233F;border-radius:4px}
+.intro h1{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:27px;letter-spacing:-.01em;color:#13233F}
+.intro .sub{color:#4F5A6B}
+body.skin-ui,body.skin-green,body.skin-slate,body.skin-term{background:#F6F3EC}

@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Sairam Reddy — Finance &amp; AI Automation</title>
-<meta name="description" content="AI-first accountant building document-AI and automation for GST, TDS, reconciliation and reporting. RAG over the Income-tax Act, local-first tooling." />
+<meta name="description" content="AI-first accountant building finance automation: an accounts-payable pipeline in Google Apps Script (inbox to Zoho Books, month-end payables close from about 20 hours to about 3), GST/TDS reconciliation and RAG over the Income-tax Act." />
 <meta name="author" content="Sairam Reddy" />
 <link rel="canonical" href="https://abaasairam-ai.github.io/" />
-<meta name="theme-color" content="#0D4034" />
+<meta name="theme-color" content="#13233F" />
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://abaasairam-ai.github.io/" />
@@ -16,21 +16,21 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Sairam Reddy — Finance &amp; AI Automation" />
 <meta name="twitter:description" content="AI-first accountant building document-AI and automation for GST, TDS and reconciliation." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D4034'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23F2EFE8' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313233F'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23F2EFE8' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css" />
 <style>
   :root{
-    --paper:#F2EFE8; --card:#FBF9F4; --ink:#101518; --muted:#4E5A57; --faint:#8C918B;
-    --rule:#DDD8CB; --rule-2:#C6BFAE;
-    --green:#0D4034; --green-2:#155F4C; --mint:#8FD3BB;
-    --red:#A3341F; --red-bg:rgba(163,52,31,.07);
-    --mono:'JetBrains Mono',ui-monospace,monospace;
-    --sans:'Inter',system-ui,sans-serif;
-    --serif:'Instrument Serif',Georgia,serif;
+    --paper:#F6F3EC; --card:#FFFDF8; --ink:#141B26; --muted:#4F5A6B; --faint:#8891A0;
+    --rule:#DDD9CE; --rule-2:#C6C0B0;
+    --green:#13233F; --green-2:#946A14; --mint:#E7C778;
+    --red:#B23A2B; --red-bg:rgba(178,58,43,.07);
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+    --sans:'IBM Plex Sans',system-ui,sans-serif;
+    --serif:'Newsreader',Georgia,serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:64px}
@@ -48,7 +48,7 @@
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
   /* ---------- header ---------- */
-  header{position:sticky;top:0;z-index:30;background:rgba(242,239,232,.94);backdrop-filter:blur(10px);
+  header{position:sticky;top:0;z-index:30;background:rgba(246,243,236,.94);backdrop-filter:blur(10px);
          border-bottom:1px solid var(--ink)}
   .hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px}
   .brand{font-family:var(--serif);font-size:20px;color:var(--ink);display:flex;align-items:center;gap:9px}
@@ -77,7 +77,7 @@
   .meta dd{font-family:var(--mono);font-size:13px;color:var(--ink);margin-top:3px}
   .meta .live{width:7px;height:7px;border-radius:50%;background:var(--green-2);display:inline-block;margin-right:6px;
               animation:ping 2.6s infinite}
-  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(21,95,76,.5)}70%{box-shadow:0 0 0 8px rgba(21,95,76,0)}100%{box-shadow:0 0 0 0 rgba(21,95,76,0)}}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(148,106,20,.5)}70%{box-shadow:0 0 0 8px rgba(148,106,20,0)}100%{box-shadow:0 0 0 0 rgba(148,106,20,0)}}
   h1{font-size:clamp(42px,13vw,104px);line-height:.92;letter-spacing:-.03em;max-width:13ch;text-wrap:balance}
   h1 em{font-style:italic;color:var(--green-2)}
   .lede{margin-top:22px;font-size:clamp(16px,3.6vw,18.5px);color:var(--muted);max-width:56ch;text-wrap:pretty}
@@ -156,22 +156,22 @@
         margin-top:2px;line-height:1.7}
 
   /* ---------- working paper (dark) ---------- */
-  .band{background:var(--green);color:#E7EFEB;border-bottom:1px solid var(--ink)}
+  .band{background:var(--green);color:#E6EAF2;border-bottom:1px solid var(--ink)}
   .band .wrap{padding-top:44px;padding-bottom:44px}
   @media(min-width:760px){.band .wrap{padding-top:60px;padding-bottom:60px}}
   .band .lab{color:var(--mint)}
   .band .no{background:var(--mint);color:var(--green);border-color:var(--mint)}
   .band .shead .lab{background:transparent;color:var(--mint);border-color:var(--mint)}
   .band h2{color:#fff}
-  .band .hint{color:rgba(231,239,235,.7)}
+  .band .hint{color:rgba(230,234,242,.7)}
   .steps{position:relative;margin-top:30px}
-  .track{position:absolute;left:22px;right:22px;top:21px;height:1px;background:rgba(231,239,235,.25)}
+  .track{position:absolute;left:22px;right:22px;top:21px;height:1px;background:rgba(230,234,242,.25)}
   .fill{position:absolute;left:0;top:0;height:100%;background:var(--mint);width:0;transition:width .4s ease}
   .dots{position:relative;display:flex;justify-content:space-between;gap:3px}
   .dot{display:flex;flex-direction:column;align-items:center;gap:9px;cursor:pointer;flex:1 1 0;min-width:0;
-       color:rgba(231,239,235,.55)}
+       color:rgba(230,234,242,.55)}
   .dot .n{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;
-          background:var(--green);border:1px solid rgba(231,239,235,.32);font-family:var(--mono);font-size:12.5px;
+          background:var(--green);border:1px solid rgba(230,234,242,.32);font-family:var(--mono);font-size:12.5px;
           transition:.2s;flex:none}
   .dot .nm{display:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;text-align:center}
   @media(min-width:700px){.dot .nm{display:block}}
@@ -179,25 +179,25 @@
   .dot.done .n{border-color:var(--mint);color:var(--mint)}
   .dot.on .n{background:var(--mint);border-color:var(--mint);color:var(--green);transform:scale(1.09)}
   .dot.on{color:#fff}
-  .stage{margin-top:26px;border-top:1px solid rgba(231,239,235,.25);padding-top:22px;display:grid;gap:14px}
+  .stage{margin-top:26px;border-top:1px solid rgba(230,234,242,.25);padding-top:22px;display:grid;gap:14px}
   @media(min-width:760px){.stage{grid-template-columns:240px minmax(0,1fr);gap:40px}}
   .stage .k{font-family:var(--serif);font-size:clamp(40px,10vw,60px);line-height:.95;color:#fff;
             letter-spacing:-.02em;display:block;overflow-wrap:anywhere}
   .stage .u{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
             color:var(--mint);margin-top:10px}
   .stage h3{font-size:26px;color:#fff;line-height:1.1}
-  .stage p{margin-top:8px;font-size:15.5px;line-height:1.55;color:rgba(231,239,235,.78);text-wrap:pretty;max-width:52ch}
+  .stage p{margin-top:8px;font-size:15.5px;line-height:1.55;color:rgba(230,234,242,.78);text-wrap:pretty;max-width:52ch}
   .stage .code{margin-top:12px;font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--mint);
-               border-left:1px solid rgba(143,211,187,.5);padding-left:12px;overflow-wrap:anywhere}
+               border-left:1px solid rgba(231,199,120,.5);padding-left:12px;overflow-wrap:anywhere}
   .fade{animation:fade .35s ease both}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .bctl{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:22px;flex-wrap:wrap}
   .brep{display:flex;justify-content:center;margin-top:14px}
   .nav{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;
-       padding:10px 15px;border-radius:2px;border:1px solid rgba(231,239,235,.32);color:#E7EFEB;cursor:pointer;font-size:13.5px}
-  .nav:hover{background:rgba(231,239,235,.12);border-color:var(--mint);color:#fff}
+       padding:10px 15px;border-radius:2px;border:1px solid rgba(230,234,242,.32);color:#E6EAF2;cursor:pointer;font-size:13.5px}
+  .nav:hover{background:rgba(230,234,242,.12);border-color:var(--mint);color:#fff}
   .nav[disabled]{opacity:.32;cursor:default}
-  .nav[disabled]:hover{background:none;border-color:rgba(231,239,235,.32)}
+  .nav[disabled]:hover{background:none;border-color:rgba(230,234,242,.32)}
   .rep{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:2px;
        background:var(--mint);color:var(--green);font-size:13.5px;font-weight:600;letter-spacing:.01em;
        transition:background .15s,color .15s,transform .15s}
@@ -205,8 +205,8 @@
   .band .brep a.rep:hover{color:var(--green)}
   .nav.play{min-width:112px}
   .rep:hover{color:#fff}
-  .note{margin-top:22px;padding-top:18px;border-top:1px solid rgba(231,239,235,.2);display:flex;gap:12px;
-        align-items:flex-start;font-size:14.5px;color:rgba(231,239,235,.72);text-wrap:pretty}
+  .note{margin-top:22px;padding-top:18px;border-top:1px solid rgba(230,234,242,.2);display:flex;gap:12px;
+        align-items:flex-start;font-size:14.5px;color:rgba(230,234,242,.72);text-wrap:pretty}
   .note i{color:var(--mint);font-size:18px;flex:none;margin-top:3px}
   .note b{color:#fff;font-weight:600}
 
@@ -227,7 +227,7 @@
     .rbtn{flex-direction:column;align-items:flex-start;gap:5px;padding:15px}
     .rbtn small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
                 color:var(--faint);font-weight:400}
-    .rbtn.on small{color:rgba(242,239,232,.6)}
+    .rbtn.on small{color:rgba(246,243,236,.6)}
   }
   .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:1px;min-height:40px;margin-bottom:6px}
   .crumb{display:inline-flex;align-items:center;min-height:40px;padding:8px 9px;font-family:var(--mono);font-size:11px;
@@ -270,20 +270,89 @@
   .pull span{display:block;margin-top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
              text-transform:uppercase;color:var(--faint)}
 
+  /* ---------- featured: AP automation ---------- */
+  .feat h2 em{font-style:italic;color:var(--green-2)}
+  .star-tag{display:inline-flex;align-items:center;gap:6px;margin-left:10px;font-family:var(--mono);font-size:10px;
+            letter-spacing:.14em;text-transform:uppercase;color:var(--paper);background:var(--red);padding:7px 10px;border-radius:2px}
+  .ba{display:grid;grid-template-columns:1fr;gap:14px;margin-top:26px;padding:20px;border:1px solid var(--ink);
+      background:var(--card);border-radius:2px}
+  @media(min-width:760px){.ba{grid-template-columns:auto auto auto minmax(0,1fr);align-items:center;gap:30px;padding:26px 30px}}
+  .ba .big{display:block;margin-top:6px;font-family:var(--serif);font-size:clamp(44px,11vw,76px);line-height:1;letter-spacing:-.02em}
+  .ba .was{color:var(--faint);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+  .ba .now{color:var(--green-2)}
+  .ba .arr{font-size:30px;color:var(--red);transform:rotate(90deg);justify-self:start}
+  @media(min-width:760px){.ba .arr{transform:none}}
+  .ba dl{display:grid;gap:8px;border-top:1px solid var(--rule-2);padding-top:14px}
+  @media(min-width:760px){.ba dl{border-top:0;border-left:1px solid var(--rule-2);padding:0 0 0 26px}}
+  .ba dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .ba dd{font-family:var(--mono);font-size:13px;color:var(--ink);margin-bottom:4px}
+  .flow{list-style:none;display:grid;grid-template-columns:1fr;margin-top:26px;border-top:1px solid var(--ink)}
+  @media(min-width:700px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px}}
+  @media(min-width:980px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .flow li{display:flex;gap:13px;padding:17px 0;border-bottom:1px solid var(--rule)}
+  .flow .n{display:flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;border-radius:50%;
+           background:var(--green);color:var(--paper);font-family:var(--mono);font-size:11.5px}
+  .flow b{display:block;font-family:var(--serif);font-size:22px;font-weight:400;line-height:1.15}
+  .flow .d{display:block;margin-top:4px;font-size:14px;color:var(--muted);line-height:1.5;text-wrap:pretty}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px}
+  .chips .lab{margin-right:6px}
+  .chip{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:7px 12px;border:1px solid var(--rule-2);
+        border-radius:2px;background:var(--card);font-size:13.5px;font-weight:500;color:var(--ink)}
+  .chip i{color:var(--green-2);font-size:15px}
+  .chip.star{background:var(--green);border-color:var(--green);color:#fff;font-weight:600;padding:9px 15px;font-size:14.5px}
+  .chip.star i{color:var(--mint)}
+  .feat .cmeta{display:block;margin-top:16px}
+
+  /* ---------- intro video ---------- */
+  .vid{display:block;width:100%;max-width:860px;aspect-ratio:16/9;margin-top:22px;background:#13233F;border:1px solid var(--ink);border-radius:2px}
+
+  /* ---------- résumé palette overrides ---------- */
+  .shead .lab,.caps h3{color:var(--green-2)}
+  .star-tag{background:var(--green-2)}
+  h1{letter-spacing:-.025em;line-height:.96}
+  .btn.primary{background:var(--green);border-color:var(--green)}
+  .btn.primary:hover{background:var(--ink);border-color:var(--ink)}
+
+  .brand{white-space:nowrap}
+  @media(max-width:520px){.brand{font-size:17px}nav a{padding:16px 3px;min-width:27px;font-size:10.5px}nav a::after{left:3px;right:3px}}
+
+  /* ---------- results strip ---------- */
+  .res3{display:grid;grid-template-columns:1fr;margin-top:30px;border-top:1px solid var(--ink);border-bottom:3px double var(--ink)}
+  .res3 div{padding:14px 0}
+  .res3 div + div{border-top:1px solid var(--rule-2)}
+  @media(min-width:760px){.res3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .res3 div{padding:16px 22px 16px 0}.res3 div + div{border-top:0;border-left:1px solid var(--rule-2);padding-left:24px}}
+  .res3 b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(28px,2.7vw,33px);line-height:1.05;color:var(--green);white-space:nowrap}
+  .res3 b i{font-style:normal;color:var(--green-2);margin:0 .18em}
+  .res3 span{display:block;margin-top:6px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .sub2{margin-top:52px;padding-top:34px;border-top:1px solid var(--rule-2)}
+  .ba .plus{font-size:26px;color:var(--green-2);justify-self:start}
+
+  /* ---------- experience ---------- */
+  .xp{border-top:1px solid var(--ink);margin-top:24px}
+  .xp article{display:grid;grid-template-columns:1fr;gap:4px;padding:18px 0;border-bottom:1px solid var(--rule)}
+  @media(min-width:760px){.xp article{grid-template-columns:190px minmax(0,1fr);gap:30px}}
+  .xp time{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--green);padding-top:6px}
+  .xp time span{display:block;color:var(--faint);margin-top:3px}
+  .xp h3{font-family:var(--serif);font-size:25px;line-height:1.15}
+  .xp h3 span{font-family:var(--sans);font-size:15px;color:var(--muted);margin-left:8px}
+  .xp p{font-size:15px;color:var(--muted);line-height:1.55;margin-top:6px;max-width:68ch;text-wrap:pretty}
+  .xp p b{color:var(--ink);font-weight:600}
+
   /* ---------- footer ---------- */
-  footer{background:var(--green);color:#E7EFEB;padding:46px 0 52px}
+  footer{background:var(--green);color:#E6EAF2;padding:46px 0 52px}
   footer .lab{color:var(--mint)}
   .fmail{display:inline-block;margin-top:12px;font-family:var(--serif);font-size:clamp(30px,9vw,62px);
          line-height:1.05;letter-spacing:-.02em;color:#fff;overflow-wrap:anywhere}
   .fmail:hover{color:var(--mint)}
   .copy{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:10px 15px;
-        border-radius:2px;border:1px solid rgba(231,239,235,.32);color:#E7EFEB;font-family:var(--mono);
+        border-radius:2px;border:1px solid rgba(230,234,242,.32);color:#E6EAF2;font-family:var(--mono);
         font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.15s}
-  .copy:hover{background:rgba(231,239,235,.12);border-color:var(--mint);color:#fff}
-  .flinks{display:flex;flex-wrap:wrap;gap:2px 26px;margin-top:28px;padding-top:20px;border-top:1px solid rgba(231,239,235,.22)}
-  .flinks a{display:inline-flex;align-items:center;gap:9px;min-height:46px;font-size:15px;color:rgba(231,239,235,.82)}
+  .copy:hover{background:rgba(230,234,242,.12);border-color:var(--mint);color:#fff}
+  .flinks{display:flex;flex-wrap:wrap;gap:2px 26px;margin-top:28px;padding-top:20px;border-top:1px solid rgba(230,234,242,.22)}
+  .flinks a{display:inline-flex;align-items:center;gap:9px;min-height:46px;font-size:15px;color:rgba(230,234,242,.82)}
   .flinks a:hover{color:#fff}
-  .fnote{font-family:var(--mono);font-size:11px;color:rgba(231,239,235,.5);margin-top:18px;line-height:1.9;letter-spacing:.04em}
+  .fnote{font-family:var(--mono);font-size:11px;color:rgba(230,234,242,.5);margin-top:18px;line-height:1.9;letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -292,11 +361,13 @@
   <div class="wrap hrow">
     <a class="brand" href="#top">Sairam Reddy</a>
     <nav id="nav">
-      <a href="#recon">01</a>
-      <a href="#paper">02</a>
-      <a href="#work">03</a>
-      <a href="#finance">04</a>
-      <a href="#about">05</a>
+      <a href="#ap">01</a>
+      <a href="#recon">02</a>
+      <a href="#paper">03</a>
+      <a href="#work">04</a>
+      <a href="#finance">05</a>
+      <a href="#exp">06</a>
+      <a href="#about">07</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -310,46 +381,127 @@
       <dl class="meta">
         <div><dt>Qualification</dt><dd>CA (Inter) · B.Com</dd></div>
         <div><dt>Location</dt><dd>Hyderabad, IN</dd></div>
-        <div><dt>Experience</dt><dd>5+ years · team of 4</dd></div>
+        <div><dt>Experience</dt><dd>~6 years · team of 4</dd></div>
         <div><dt>Status</dt><dd><span class="live"></span>Open to remote</dd></div>
       </dl>
       <h1>Finance professional who <em>automates</em> the work.</h1>
-      <p class="lede">AI-first accountant with 5+ years across full-cycle accounting, payroll, GST/TDS and audits — pairing that depth with hands-on AI engineering to cut close cycles, eliminate manual rework and sharpen management reporting.</p>
-      <dl class="meta" style="margin-top:30px;margin-bottom:0">
-        <div><dt>Retrieval, measured</dt><dd>43% top-1 · 86% top-5 · 32 cases</dd></div>
-        <div><dt>Act indexed</dt><dd>1,505 chunks · 536/536</dd></div>
-        <div><dt>Claude Desktop</dt><dd>MCP server, live</dd></div>
-        <div><dt>Privacy</dt><dd>Runs air-gapped</dd></div>
-      </dl>
+      <p class="lede">AI-first accountant with around 6 years across full-cycle accounting, payroll, GST/TDS and audits — and I build the automation myself. My accounts-payable pipeline, written in <strong style="color:var(--ink);font-weight:600">Google Apps Script</strong>, cut the month-end payables close from about 20 hours to about 3.</p>
+      <div class="res3">
+        <div><b>20 hrs<i>→</i>3 hrs</b><span>Month-end payables close</span></div>
+        <div><b>4–5 days<i>→</i>5–6 hrs</b><span>TDS reconciliation · 250+ clients</span></div>
+        <div><b>₹6–7 Cr</b><span>Annual revenue · books run by a team of four</span></div>
+      </div>
       <div class="cta">
         <a class="btn primary" href="https://github.com/abaasairam-ai" target="_blank" rel="noopener"><i class="ti ti-brand-github" aria-hidden="true"></i>View work on GitHub</a>
         <a class="btn ghost" href="SairamReddy-Resume.pdf" target="_blank" rel="noopener"><i class="ti ti-file-cv" aria-hidden="true"></i>Résumé</a>
+        <a class="btn ghost" href="#intro"><i class="ti ti-player-play" aria-hidden="true"></i>Watch the intro</a>
         <a class="btn ghost" href="mailto:sairamr62@gmail.com"><i class="ti ti-mail" aria-hidden="true"></i>Get in touch</a>
       </div>
     </section>
 
+    <section id="intro" class="intro">
+      <div class="shead"><span class="no">▶</span><span class="lab">Intro · 54 seconds</span></div>
+      <h2>The short version.</h2>
+      <p class="hint">Who I am, what I built and what it changed, in under a minute, with music. Demo screens use sample data.</p>
+      <video class="vid" controls preload="metadata" playsinline poster="intro-poster.jpg" aria-label="54-second animated introduction to Sairam Reddy, text on screen, with music">
+        <source src="sairam-reddy-intro.mp4" type="video/mp4" />
+        Your browser can't play this video. <a href="sairam-reddy-intro.mp4">Download the MP4</a>.
+      </video>
+      <div class="links" style="margin-top:12px">
+        <a class="lnk" href="sairam-reddy-intro.mp4" download><i class="ti ti-download" aria-hidden="true"></i>Download MP4</a>
+        <a class="lnk" href="intro.html"><i class="ti ti-player-play" aria-hidden="true"></i>Open the animated version</a>
+      </div>
+    </section>
+
+    <section id="ap" class="feat">
+      <div class="shead"><span class="no">01</span><span class="lab">Featured builds</span><span class="star-tag"><i class="ti ti-star-filled" aria-hidden="true"></i>Flagship</span></div>
+      <h2>Accounts payable, <em>inbox to month close</em>.</h2>
+      <p class="hint">Vendor bills arrive by email and the books close in Zoho. Everything in between — downloading, checking GST and TDS, matching to the card or bank, keying in, filing away — used to be manual. Now a Google Apps Script pipeline does it at zero API cost, and a person still signs off before anything posts.</p>
+
+      <div class="ba">
+        <div><span class="lab">Payables close · before, approx.</span><span class="big was">20 hrs</span></div>
+        <i class="ti ti-arrow-right arr" aria-hidden="true"></i>
+        <div><span class="lab">After</span><span class="big now">3 hrs</span></div>
+        <dl>
+          <div><dt>API cost</dt><dd>₹0 — runs on Google Workspace</dd></div>
+          <div><dt>Control</dt><dd>Human approval before posting</dd></div>
+          <div><dt>Posts to</dt><dd>Zoho Books</dd></div>
+        </dl>
+      </div>
+
+      <ol class="flow">
+        <li><span class="n">1</span><span><b>Capture</b><span class="d">Vendor bills pulled straight from Gmail by Google Apps Script.</span></span></li>
+        <li><span class="n">2</span><span><b>Validate</b><span class="d">Document type, the GST rate in force on the bill date, ITC, TDS and totals — checked before anything else happens.</span></span></li>
+        <li><span class="n">3</span><span><b>Match</b><span class="d">Each bill tied to its card charge or bank line.</span></span></li>
+        <li><span class="n">4</span><span><b>Approve</b><span class="d">Human sign-off is kept. Nothing posts without it.</span></span></li>
+        <li><span class="n">5</span><span><b>Post</b><span class="d">Clean bills, card statements, payments and loan EMIs written to Zoho Books.</span></span></li>
+        <li><span class="n">6</span><span><b>Close</b><span class="d">Files archived by month and card, and a one-page close report generated.</span></span></li>
+      </ol>
+
+      <div class="chips">
+        <span class="lab">Built with</span>
+        <span class="chip star"><i class="ti ti-brand-google" aria-hidden="true"></i>Google Apps Script</span>
+        <span class="chip"><i class="ti ti-mail" aria-hidden="true"></i>Gmail API</span>
+        <span class="chip"><i class="ti ti-book" aria-hidden="true"></i>Zoho Books API</span>
+        <span class="chip"><i class="ti ti-brand-python" aria-hidden="true"></i>Python</span>
+      </div>
+      <span class="cmeta">Built in role · code private · walk-through on request</span>
+
+      <div class="sub2" id="ar">
+        <h2>Receivables &amp; subscriptions, <em>billing to getting paid</em>.</h2>
+        <p class="hint">The other side of the books. It holds every client and subscription, works out which invoices fall due each month, raises them, and follows up until they are paid. It replaced a tracker that could not say who changed what.</p>
+        <div class="ba">
+          <div><span class="lab">Clients a year</span><span class="big now">~800</span></div>
+          <i class="ti ti-plus plus" aria-hidden="true"></i>
+          <div><span class="lab">Invoices a month</span><span class="big now">70–100</span></div>
+          <dl>
+            <div><dt>In step with</dt><dd>Zoho Books and the CRM</dd></div>
+            <div><dt>Control</dt><dd>Six roles · audit trail</dd></div>
+            <div><dt>Runs on</dt><dd>About 18 scheduled jobs</dd></div>
+          </dl>
+        </div>
+        <ol class="flow">
+          <li><span class="n">1</span><span><b>Clients</b><span class="d">Every client and subscription in one system, mostly on annual terms.</span></span></li>
+          <li><span class="n">2</span><span><b>Invoicing</b><span class="d">Works out which invoices fall due each month, and raises them.</span></span></li>
+          <li><span class="n">3</span><span><b>Collections</b><span class="d">Chases each invoice with follow-ups until it is paid.</span></span></li>
+          <li><span class="n">4</span><span><b>Sync</b><span class="d">Kept in step with Zoho Books and the CRM by scheduled jobs.</span></span></li>
+          <li><span class="n">5</span><span><b>Reporting</b><span class="d">ARR and MRR on the home page, CSV exports, and an “Ask the data” screen.</span></span></li>
+          <li><span class="n">6</span><span><b>Control</b><span class="d">Six roles, including who may see amounts; every change in an audit trail.</span></span></li>
+        </ol>
+        <div class="chips">
+          <span class="lab">Built with</span>
+          <span class="chip star"><i class="ti ti-world" aria-hidden="true"></i>Web app · Vercel</span>
+          <span class="chip"><i class="ti ti-book" aria-hidden="true"></i>Zoho Books sync</span>
+          <span class="chip"><i class="ti ti-users" aria-hidden="true"></i>CRM sync</span>
+          <span class="chip"><i class="ti ti-history" aria-hidden="true"></i>Audit trail</span>
+        </div>
+        <p class="hint" style="margin-top:22px"><strong style="color:var(--ink)">And at period end:</strong> a Revenue Recognition dashboard turns Zoho Books invoices and credit notes into the monthly revenue and bad-debt journals. Nothing posts until an admin confirms, and a posted month can be locked.</p>
+        <span class="cmeta">Built in role · code private · walk-through on request</span>
+      </div>
+    </section>
+
     <section id="recon">
-      <div class="shead"><span class="no">01</span><span class="lab">Reconciliation</span></div>
+      <div class="shead"><span class="no">02</span><span class="lab">Reconciliation</span></div>
       <h2>Manual work, reconciled against what I built.</h2>
       <p class="hint">The left column is the finance work. The right column is the tool I built to do it, written with Claude Code. Run the reconciliation.</p>
 
       <div class="rbar">
         <button type="button" class="run" id="runBtn"><i class="ti ti-player-play" aria-hidden="true"></i><span>Run reconciliation</span></button>
-        <span class="tot" id="tot">4 items · not yet run</span>
+        <span class="tot" id="tot">6 items · not yet run</span>
       </div>
 
       <div class="rhead">
         <span class="lab">Manual process</span><span class="lab">Status</span><span class="lab">Automated by me + Claude</span>
       </div>
       <div id="rows"></div>
-      <p class="foot" id="rfoot">Σ &nbsp;Reconciled 0 of 4 · 0 open</p>
+      <p class="foot" id="rfoot">Σ &nbsp;Reconciled 0 of 6 · 0 open</p>
     </section>
   </div>
 
   <div class="band" id="paper" style="position:relative;overflow:hidden">
     <span class="wm" aria-hidden="true" style="right:-10px;bottom:-56px">%</span>
     <div class="wrap">
-      <div class="shead"><span class="no">02</span><span class="lab">Working paper</span></div>
+      <div class="shead"><span class="no">03</span><span class="lab">Working paper</span></div>
       <h2>How the Income-tax Act RAG actually works</h2>
       <p class="hint">Six stages, from a 666-page PDF to a cited answer with the wifi off. Step through it — every number is from the build.</p>
 
@@ -372,9 +524,9 @@
 
   <div class="wrap">
     <section id="work">
-      <div class="shead"><span class="no">03</span><span class="lab">Index of work</span></div>
+      <div class="shead"><span class="no">04</span><span class="lab">Index of work</span></div>
       <h2>What I've built</h2>
-      <p class="hint">Start broad, go as deep as you like. Every branch ends in something real — a public repo, a tool you can open and use, or a production system I can walk you through. The ten under <em>Production systems</em> were built in a finance role, so their code is <strong>private</strong> — the demo screens show the interfaces, and <strong>access to any repository can be granted on request</strong>.</p>
+      <p class="hint">Start broad, go as deep as you like. Every branch ends in something real — a public repo, a tool you can open and use, or a production system I can walk you through. The eleven under <em>Production systems</em> were built in a finance role, so their code is <strong>private</strong> — the demo screens show the interfaces, and <strong>access to any repository can be granted on request</strong>.</p>
       <div class="exp">
         <div class="rail" id="rail"></div>
         <div><div id="crumbs"></div><div id="cards"></div></div>
@@ -382,7 +534,7 @@
     </section>
 
     <section id="finance">
-      <div class="shead"><span class="no">04</span><span class="lab">5+ years, day job</span></div>
+      <div class="shead"><span class="no">05</span><span class="lab">~6 years, day job</span></div>
       <h2>Finance &amp; compliance</h2>
       <p class="hint">The domain depth the tooling is built on. Not projects — this is the work itself.</p>
       <div class="caps">
@@ -408,17 +560,67 @@
             <li><span class="cur" aria-hidden="true">₽</span>Lower-deduction &amp; tax certificates</li>
           </ul>
         </div>
+        <div style="grid-column:1/-1">
+          <h3><em>{}</em>Build stack</h3>
+          <div class="chips" style="margin-top:14px">
+            <span class="chip star"><i class="ti ti-brand-google" aria-hidden="true"></i>Google Apps Script</span>
+            <span class="chip"><i class="ti ti-brand-python" aria-hidden="true"></i>Python</span>
+            <span class="chip"><i class="ti ti-brand-javascript" aria-hidden="true"></i>JavaScript</span>
+            <span class="chip"><i class="ti ti-terminal-2" aria-hidden="true"></i>Claude Code</span>
+            <span class="chip"><i class="ti ti-mail" aria-hidden="true"></i>Gmail API</span>
+            <span class="chip"><i class="ti ti-book" aria-hidden="true"></i>Zoho Books API</span>
+            <span class="chip"><i class="ti ti-search" aria-hidden="true"></i>RAG · Chroma</span>
+            <span class="chip"><i class="ti ti-plug" aria-hidden="true"></i>MCP</span>
+            <span class="chip"><i class="ti ti-lock" aria-hidden="true"></i>Ollama (local AI)</span>
+            <span class="chip"><i class="ti ti-table" aria-hidden="true"></i>SheetJS · Advanced Excel</span>
+            <span class="chip"><i class="ti ti-calculator" aria-hidden="true"></i>TallyPrime · Zoho Books</span>
+            <span class="chip"><i class="ti ti-brand-git" aria-hidden="true"></i>Git &amp; GitHub</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="exp">
+      <div class="shead"><span class="no">06</span><span class="lab">Experience &amp; education</span></div>
+      <h2>Where I've worked</h2>
+      <p class="hint">Around six years, all in accounting, tax and audit. The automation grew out of doing this work by hand first.</p>
+      <div class="xp">
+        <article><time>Oct 2025 – Present<span>Hyderabad · 50–150 employees</span></time><div><h3>Financial Accountant<span>Hoopstr.ai (Vaave)</span></h3>
+          <p>Leads a <b>four-person finance team</b> for a business with <b>₹6–7 Cr annual revenue</b>. Runs full-cycle accounting in Zoho Books, payroll, GST, TDS, PF and ESI filings, and formal internal audits. Built the Accounts Payable automation and the Receivables &amp; Subscriptions app above.</p></div></article>
+        <article><time>Feb 2024 – Oct 2025<span>Hyderabad</span></time><div><h3>Accountant<span>Smartncode Technologies Pvt Ltd</span></h3>
+          <p>Managed financial data across <b>2–4 group entities in TallyPrime</b>, with payroll and PF/ESI compliance for <b>50–100 employees</b>. Handled monthly GST and TDS filings across multiple GSTINs, bank reconciliations and notice replies.</p></div></article>
+        <article><time>Mar 2022 – Feb 2024<span>Hyderabad</span></time><div><h3>Accountant<span>AKRA IT Systems Private Limited</span></h3>
+          <p>Managed corporate accounting and invoicing in <b>Zoho Books and Zoho Invoice</b>, GST returns, quarterly TDS returns and certificates, PT registrations and Zoho Payroll.</p></div></article>
+        <article><time>Feb 2021 – Mar 2022<span>Hyderabad</span></time><div><h3>Paid Assistant<span>SPR And Co / Eshwar &amp; Co</span></h3>
+          <p>Assisted on <b>internal and stock audits</b> for four months, then ran them independently and prepared the audit reports for the CA's review and sign-off; also accounting and income-tax return filings.</p></div></article>
+      </div>
+      <div class="caps">
+        <div>
+          <h3><em>◆</em>Education</h3>
+          <ul>
+            <li><span class="cur" aria-hidden="true">₹</span>Bachelor of Commerce (B.Com), Accounting &amp; Finance · Manipal University Jaipur (Online) · Nov 2024</li>
+            <li><span class="cur" aria-hidden="true">₹</span>CA Intermediate: Group I cleared 2023, Group II pending · ICAI</li>
+            <li><span class="cur" aria-hidden="true">₹</span>12th (MEC) + CA CPT · Master Minds Junior College · Jun 2018</li>
+          </ul>
+        </div>
+        <div>
+          <h3><em>◆</em>Certificate &amp; languages</h3>
+          <ul>
+            <li><span class="cur" aria-hidden="true">₹</span><span>Investment Banking: Financial Analysis &amp; Valuation · Coursera · Aug 2023 · <a href="https://www.coursera.org/account/accomplishments/certificate/UYEH96E2P6T9" target="_blank" rel="noopener">view certificate</a></span></li>
+            <li><span class="cur" aria-hidden="true">₹</span>Telugu (native) · English (advanced) · Hindi (intermediate)</li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <section id="about" class="about" style="border-bottom:none;position:relative;overflow:hidden">
       <span class="wm" aria-hidden="true" style="right:-8px;bottom:-40px">€</span>
-      <div class="shead"><span class="no">05</span><span class="lab">Background</span></div>
+      <div class="shead"><span class="no">07</span><span class="lab">Background</span></div>
       <h2>About</h2>
       <div class="about-grid">
         <div>
           <p>I'm <strong>Sairam</strong>, a financial accountant in Hyderabad, India, leading a team of four across full-cycle accounting, payroll, GST/TDS, audits and regulatory filings — <strong>CA (Inter)</strong> qualified.</p>
-          <p>What sets my work apart is that I don't just run finance processes — I <strong>automate them</strong>. Self-taught in Python and AI tooling, I build my own tools rather than buying software: JSON generators for tax filings, reconciliation engines, document-parsing pipelines, and private AI assistants that keep sensitive data in-house.</p>
+          <p>What sets my work apart is that I don't just run finance processes — I <strong>automate them</strong>. Self-taught in Python and AI tooling, I build my own tools rather than buying software: an accounts-payable pipeline in Google Apps Script that runs from inbox to month close, JSON generators for tax filings, reconciliation engines, document-parsing pipelines, and private AI assistants that keep sensitive data in-house.</p>
           <p>I care about the unglamorous part. Most AI-in-finance demos fall over on real documents — a table split across pages, a section number formatted inconsistently, a confident answer with no citation. Getting those right is the actual work.</p>
           <p><strong>How these are built:</strong> I write the code with <strong>Claude</strong> as a pair programmer. The engineering judgement is mine — what to build, where the guardrail belongs, what the eval set should test, when to distrust a result that looks fine — and I measure rather than assume. Worth saying plainly rather than leaving it implied: the skill here isn't recalling syntax, it's knowing what to build and being able to tell when it's wrong.</p>
         </div>
@@ -438,7 +640,7 @@
     <a class="fmail" href="mailto:sairamr62@gmail.com">sairamr62@gmail.com</a>
     <div><button type="button" class="copy" id="copyBtn"><i class="ti ti-copy" aria-hidden="true"></i><span>Copy email</span></button></div>
     <div class="flinks">
-      <a href="https://www.linkedin.com/in/sairam-reddy577664190" target="_blank" rel="noopener"><i class="ti ti-brand-linkedin" aria-hidden="true"></i>LinkedIn</a>
+      <a href="https://www.linkedin.com/in/sairam-reddy-577664190" target="_blank" rel="noopener"><i class="ti ti-brand-linkedin" aria-hidden="true"></i>LinkedIn</a>
       <a href="https://github.com/abaasairam-ai" target="_blank" rel="noopener"><i class="ti ti-brand-github" aria-hidden="true"></i>GitHub</a>
       <a href="SairamReddy-Resume.pdf" target="_blank" rel="noopener"><i class="ti ti-file-cv" aria-hidden="true"></i>Résumé (PDF)</a>
     </div>
@@ -453,6 +655,16 @@ var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: re
 
 /* ============ 01 reconciliation ============ */
 var PAIRS = [
+  { m:'Month-end payables',
+    md:'Download bills from email, check GST and TDS, match to card and bank, key into Zoho. About 20 hours over three days.',
+    a:'AP Automation ★',
+    ad:'Google Apps Script pipeline from inbox to Zoho Books, with human sign-off kept. About 3 hours, zero API cost.',
+    st:'matched', link:['See how it works', '#ap'] },
+  { m:'Raising invoices and chasing payment',
+    md:'Tracking who falls due each month, then following up by hand.',
+    a:'Receivables & Subscriptions app',
+    ad:'A book of ~800 clients a year. Works out which invoices fall due, raises them and follows up until paid.',
+    st:'matched', link:['See how it works', '#ar'] },
   { m:'Reading the Act to support a position',
     md:'Section by section, through a 666-page PDF.',
     a:'Income-tax Act RAG',
@@ -615,11 +827,13 @@ var TREE = { t:"What I've built", ic:'ti-hierarchy-2', c:[
         links:[['Repo',R+'income-tax-rag']] } ]}
   ]},
   { t:'Finance tooling', ic:'ti-calculator', cls:'fi', c:[
-    { t:'Production systems', s:'Ten applications built because a finance team needed them \u2014 against Zoho Books, the GST portal and TRACES, not a tutorial.', ic:'ti-hierarchy-2', cls:'fi', c:[
-      { t:'All ten screens', s:'One rebuilt screen per application, in one place.', ic:'ti-player-play',
+    { t:'Production systems', s:'Eleven applications built because a finance team needed them \u2014 against Zoho Books, Gmail, the GST portal and TRACES, not a tutorial.', ic:'ti-hierarchy-2', cls:'fi', c:[
+      { t:'\u2605 AP Automation \u2014 inbox to month close', s:'Google Apps Script captures vendor bills from Gmail, validates GST rate by date, ITC, TDS and totals, matches each to its card or bank line, and posts to Zoho Books after human approval. Month-end payables close: about 20 hours to about 3.', ic:'ti-mail-forward', cls:'fi', note:'Google Apps Script \u00b7 \u20b90 API cost \u00b7 private',
+        links:[['See how it works','#ap']] },
+      { t:'Demo screens', s:'One rebuilt screen for each of ten applications, in one place.', ic:'ti-player-play',
         links:[['Open the demos','demos/index.html']] },
       { t:'Why these are private', s:'The code was built in a finance role, so it is not published openly \u2014 but the demos show the interfaces, and access to any repository can be granted on request.', ic:'ti-lock' },
-      { t:'Reconciliation suite', s:'Books against Form 26AS across 27 deductors \u2014 a week of manual work each quarter, and lost credit every time a row was missed.', ic:'ti-arrows-join', cls:'fi', note:'40,700 lines \u00b7 28 tests \u00b7 private', c:[
+      { t:'Reconciliation suite', s:'Books against Form 26AS for the 250+ clients that deduct TDS. Four to five days of line-by-line checking, with credit lost whenever a row was missed, now takes five to six hours.', ic:'ti-arrows-join', cls:'fi', note:'private', c:[
         { t:'See the screens', s:'Import sources, the allocation view and run history \u2014 rebuilt UI, invented data.', ic:'ti-player-play',
           links:[['Open the demo','demos/recon-app.html']] },
         { t:'Hungarian allocation', s:'Per-TAN allocation solved as an assignment problem, with a greedy fallback above 500 rows. A stated reason, not a library call.', ic:'ti-vector-triangle' },
@@ -627,33 +841,33 @@ var TREE = { t:"What I've built", ic:'ti-hierarchy-2', c:[
         { t:'26AS parsers, four formats', s:'Raw TRACES output arrives as xls, xlsx, txt or pdf. Each has its own parser and its own test file.', ic:'ti-files' },
         { t:'Bundled Claude Code plugin', s:'A working plugin lives inside the app \u2014 plugin.json, an agent, two skills and a test.', ic:'ti-plug' },
         { t:'Speed under load', s:'A timing test and a stress script with banked results, so a slowdown shows up as a number.', ic:'ti-chart-dots' } ]},
-      { t:'Revenue recognition', s:'Revenue invoiced is not revenue earned. Someone had to work out each month what had actually been delivered, then write the journals by hand.', ic:'ti-report-money', cls:'fi', note:'29,800 lines \u00b7 23 tests \u00b7 private', c:[
+      { t:'Revenue recognition', s:'Revenue invoiced is not revenue earned. Someone had to work out each month what had actually been delivered, then write the journals by hand.', ic:'ti-report-money', cls:'fi', note:'private', c:[
         { t:'See the screens', s:'The recognition schedule, the generated journals and the startup guard.', ic:'ti-player-play',
           links:[['Open the demo','demos/revenue-dashboard.html']] },
         { t:'No floats for money', s:'Decimal arithmetic on both sides of the stack. Rounding is a decision, not an accident of binary representation.', ic:'ti-calculator' },
         { t:'Refuses to start without the key', s:'The token is encrypted at rest and the app will not boot without the key. A guardrail in code, not a warning in a README.', ic:'ti-plug-connected-x' },
         { t:'A migration, not duplication', s:'Two backends exist because one replaced the other. The process config names the live pair.', ic:'ti-arrow-right' },
         { t:'Tests named for the domain', s:'obligation engine, write-off recalculation, audit coverage. The names describe accounting, not the framework.', ic:'ti-checkup-list' } ]},
-      { t:'Billing API', s:'Subscriptions tracked in a JSON file that could not say who changed what, could not invoice, and had no idea who was allowed to do anything.', ic:'ti-file-code', cls:'fi', note:'14,600 lines \u00b7 13 tests \u00b7 private', c:[
+      { t:'Billing API', s:'Subscriptions tracked in a JSON file that could not say who changed what, could not invoice, and had no idea who was allowed to do anything.', ic:'ti-file-code', cls:'fi', note:'private', c:[
         { t:'See the screens', s:'The import preview, the request log and the schema history.', ic:'ti-player-play',
           links:[['Open the demo','demos/api-layer.html']] },
         { t:'Money as a string', s:'Serialised as a string so precision survives JSON. The fix costs nothing and the alternative is silent.', ic:'ti-quote' },
         { t:'Deny by default', s:'The guard refuses unless a rule permits. Adding an endpoint without a rule makes it inaccessible \u2014 the failure you want.', ic:'ti-shield-check' },
         { t:'Dry run, then commit', s:'Bulk import previews, then commits transactionally with an audit row. Three steps because the middle one can fail.', ic:'ti-checks' },
         { t:'Migrations as evidence', s:'lifecycle_engine, invoice_engine, revenue_snapshots, invoice_perf_indexes. A system that grew under real use.', ic:'ti-list-tree' } ]},
-      { t:'CRM', s:'Clients, deals and engagements across several spreadsheets \u2014 two people rebuilding the pipeline by hand got two different numbers.', ic:'ti-table', note:'9,600 lines \u00b7 no tests \u00b7 private',
+      { t:'CRM', s:'Clients, deals and engagements across several spreadsheets \u2014 two people rebuilding the pipeline by hand got two different numbers.', ic:'ti-table', note:'private',
         links:[['See the screens','demos/crm-app.html']] },
-      { t:'Access register', s:'An auditor asks who has access to which system. Answering meant emailing round, and the answer aged as it arrived.', ic:'ti-lock', note:'6,300 lines \u00b7 12 tests \u00b7 private',
+      { t:'Access register', s:'An auditor asks who has access to which system. Answering meant emailing round, and the answer aged as it arrived.', ic:'ti-lock', note:'private',
         links:[['See the screens','demos/user-access.html']] },
-      { t:'Invoice extractor', s:'Vendor invoice PDFs re-keyed line by line, getting GST rates wrong in a way nobody caught until a return was filed.', ic:'ti-file-text', note:'4,200 lines \u00b7 Windows .exe \u00b7 private',
+      { t:'Invoice extractor', s:'Vendor invoice PDFs re-keyed line by line, getting GST rates wrong in a way nobody caught until a return was filed.', ic:'ti-file-text', note:'Windows .exe \u00b7 private',
         links:[['See the screens','demos/invoice-extractor.html']] },
-      { t:'Asset register', s:'No record of which employee held which laptop, so offboarding was guesswork and the asset schedule was fiction.', ic:'ti-cpu', note:'2,700 lines \u00b7 no tests \u00b7 private',
+      { t:'Asset register', s:'No record of which employee held which laptop, so offboarding was guesswork and the asset schedule was fiction.', ic:'ti-cpu', note:'private',
         links:[['See the screens','demos/asset-register.html']] },
-      { t:'TDS refund checker', s:'Cash sits in unused challans. Finding it means checking two government portals TAN by TAN, so nobody ever does.', ic:'ti-receipt-tax', note:'2,300 lines \u00b7 real Chrome \u00b7 private',
+      { t:'TDS refund checker', s:'Cash sits in unused challans. Finding it means checking two government portals TAN by TAN, so nobody ever does.', ic:'ti-receipt-tax', note:'real Chrome \u00b7 private',
         links:[['See the screens','demos/tds-refund-checker.html']] },
-      { t:'Subscriptions dashboard', s:'Renewals lived in a spreadsheet and were missed. This is what the Billing API was before the rebuild \u2014 the pair is the better artefact.', ic:'ti-arrows-shuffle', note:'2,100 lines \u00b7 no tests \u00b7 private',
+      { t:'Subscriptions dashboard', s:'Renewals lived in a spreadsheet and were missed. This is what the Billing API was before the rebuild \u2014 the pair is the better artefact.', ic:'ti-arrows-shuffle', note:'private',
         links:[['See the screens','demos/subscriptions-app.html']] },
-      { t:'GST portal consolidator', s:'The GST credit page shows one month at a time. A year is twelve manual downloads; a decade is unthinkable.', ic:'ti-arrows-left-right', note:'1,500 lines \u00b7 checkpoint + resume \u00b7 private',
+      { t:'GST portal consolidator', s:'The GST credit page shows one month at a time. A year is twelve manual downloads; a decade is unthinkable.', ic:'ti-arrows-left-right', note:'checkpoint + resume \u00b7 private',
         links:[['See the screens','demos/gst-tds-consolidator.html']] } ]},
     { t:'GST', ic:'ti-receipt-tax', cls:'fi', c:[
       { t:'GSTR-1 Generator', s:'Marketplace TCS Excel exports to portal-ready JSON. One click instead of re-keying.', ic:'ti-file-code',
@@ -727,7 +941,7 @@ if('IntersectionObserver' in window){
       if(e.isIntersecting) links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
     });
   }, { rootMargin:'-45% 0px -50% 0px' });
-  ['recon','paper','work','finance','about','contact'].forEach(function(id){ var s = document.getElementById(id); if(s) spy.observe(s); });
+  ['ap','recon','paper','work','finance','exp','about','contact'].forEach(function(id){ var s = document.getElementById(id); if(s) spy.observe(s); });
 } else { inView = true; runRecon(); }
 
 /* ============ hero marks drift ============ */

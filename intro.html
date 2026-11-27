@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sairam Reddy — intro</title>
+<meta name="description" content="A short introduction to Sairam Reddy: the accountant who builds the tools. Sample data shown." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet" />
+<style>
+  :root{
+    --bk:#0C1830; --bk2:#1B3157; --or:#E7C778; --gd:#A97A22; --pp:#FBF9F4; --ink:#13233F; --dim:#8FA0BD; --line:#2B4068; --no:#F08A70;
+    --disp:'Anton','Arial Narrow',Impact,sans-serif; --sans:'Inter',Arial,sans-serif; --mono:'JetBrains Mono',Consolas,monospace;
+    --snap:cubic-bezier(.7,0,.2,1); --out:cubic-bezier(.16,1,.3,1); --pop:cubic-bezier(.2,1.5,.4,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#000;font-family:var(--sans);overflow:hidden}
+  .wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  .stage{width:1280px;height:720px;flex:none;position:relative;overflow:hidden;background:var(--bk);color:var(--pp);transform-origin:center}
+  svg{display:block}
+
+  /* ---------- one global timeline; later scenes wipe in over earlier ones ---------- */
+  .sc{position:absolute;inset:0;animation:wipeL .6s var(--snap) both;animation-delay:calc(var(--s) * 1s)}
+  .sc.first{animation:none}
+  .sc.up{animation-name:wipeU}
+  .sc.dg{animation-name:wipeD}
+  @keyframes wipeL{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes wipeU{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes wipeD{from{clip-path:polygon(120% 0,120% 0,100% 100%,100% 100%)}to{clip-path:polygon(-20% 0,120% 0,100% 100%,-40% 100%)}}
+  .dark{background:radial-gradient(900px 520px at 50% 40%,var(--bk2),var(--bk))}
+  .hot{background:radial-gradient(900px 560px at 55% 45%,#FFFFFF,var(--pp) 55%,#EDE7D8);color:var(--ink)}
+  .hot .pp,.hot .lab{color:var(--gd)}
+
+  .a{animation-duration:.7s;animation-timing-function:var(--out);animation-fill-mode:both;animation-delay:calc((var(--s) + var(--d,0)) * 1s)}
+  .fade{animation-name:fade}.rise{animation-name:rise}.pop{animation-name:pop;animation-timing-function:var(--pop)}
+  .growx{animation-name:growx;transform-origin:left center;animation-duration:.9s;animation-timing-function:var(--snap)}
+  .mk{display:block;overflow:hidden;padding-top:.06em}
+  .mk > span{display:inline-block}
+  .lift{animation-name:lift;animation-duration:.75s}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  @keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+  @keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes lift{from{transform:translateY(112%)}to{transform:none}}
+  .paused, .paused *{animation-play-state:paused !important}
+
+  .d{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.98;letter-spacing:.005em}
+  .or{color:var(--or)}.pp{color:var(--pp)}
+  .lab{font-family:var(--mono);font-weight:500;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+
+  /* corner crop marks on dark scenes */
+  .cm::before,.cm::after,.cm i::before,.cm i::after{content:'';position:absolute;width:14px;height:14px;border:1.5px solid #3C5078}
+  .cm::before{left:26px;top:26px;border-right:0;border-bottom:0}
+  .cm::after{right:26px;top:26px;border-left:0;border-bottom:0}
+  .cm i::before{left:26px;bottom:26px;border-right:0;border-top:0}
+  .cm i::after{right:26px;bottom:26px;border-left:0;border-top:0}
+
+  /* ---------- 1 name ---------- */
+  .ctr{position:absolute;left:0;right:0;text-align:center}
+  .hi{font-weight:600;font-size:30px;color:var(--pp)}
+  .nm{font-size:168px;white-space:nowrap}
+  .nm .mk{display:inline-block;vertical-align:top}
+  .ul{height:3px;background:var(--or);margin:6px auto 0}
+  .meta{font-weight:600;font-size:23px;color:var(--pp);margin-top:22px}
+  .meta i{font-style:normal;color:var(--or);margin:0 14px}
+
+  /* ---------- 2 split ---------- */
+  .paper{position:absolute;inset:0;background:linear-gradient(105deg,#D9D4C8,var(--pp) 45%);clip-path:polygon(0 0,52% 0,40% 100%,0 100%);
+         animation:paperin .7s var(--snap) both;animation-delay:calc((var(--s) + .15) * 1s)}
+  @keyframes paperin{from{clip-path:polygon(0 0,0 0,-12% 100%,0 100%)}to{clip-path:polygon(0 0,52% 0,40% 100%,0 100%)}}
+  .seam{position:absolute;left:46%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:var(--or);color:var(--ink);
+        font:700 40px/56px var(--sans);text-align:center;box-shadow:0 0 0 8px rgba(231,199,120,.25)}
+  .sideL{position:absolute;left:84px;top:196px;width:440px;color:var(--ink)}
+  .sideR{position:absolute;right:84px;top:196px;width:520px;text-align:right}
+  .sideL .d,.sideR .d{font-size:104px}
+  .sideL p,.sideR p{font-weight:600;font-size:24px;line-height:1.35;margin-top:18px}
+  .sideR p{color:var(--pp)}
+
+  /* ---------- result scenes ---------- */
+  .rh{position:absolute;left:84px;right:84px;top:62px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+  .rt{position:absolute;left:84px;right:84px;top:118px;font-weight:700;font-size:38px;letter-spacing:-.01em}
+  .brow{position:absolute;left:84px;right:84px;height:58px;display:flex;align-items:center;gap:24px}
+  .brow .k{width:130px;font-family:var(--disp);font-size:36px;text-transform:uppercase}
+  .bar{height:58px;display:flex;align-items:center;padding:0 20px;font-weight:700;font-size:25px;white-space:nowrap}
+  .bar.was{width:900px;background:var(--ink);color:var(--or)}
+  .bar.now{width:135px;background:var(--gd)}
+  .brow .v{font-weight:700;font-size:25px}
+  .huge{position:absolute;left:84px;right:84px;font-size:170px;white-space:nowrap}
+  .foot{position:absolute;left:84px;right:84px;bottom:56px;font-weight:600;font-size:21px}
+  .foot i{font-style:normal;margin:0 12px;opacity:.5}
+
+  /* ---------- 4 how it works ---------- */
+  .flow{position:absolute;left:84px;right:84px;top:266px;display:grid;grid-template-columns:repeat(5,1fr)}
+  .stp{position:relative;text-align:center}
+  .stp .bx{position:relative;width:120px;height:120px;margin:0 auto;border-radius:22px;border:2px solid #33486F;background:#10203C;display:flex;align-items:center;justify-content:center;
+           animation:glow .5s var(--out) both;animation-delay:calc((var(--s) + var(--g)) * 1s)}
+  @keyframes glow{from{background:#10203C;border-color:#33486F;transform:scale(1)}50%{transform:scale(1.1)}to{background:var(--gd);border-color:var(--or);transform:scale(1)}}
+  .stp svg{width:56px;height:56px;color:var(--pp)}
+  .stp .no{position:absolute;left:-10px;top:-10px;width:32px;height:32px;border-radius:50%;background:var(--or);color:var(--ink);font:700 17px/32px var(--sans);border:3px solid var(--bk)}
+  .stp p{font-weight:600;font-size:20px;line-height:1.3;color:var(--pp);margin-top:16px}
+  .stp + .stp::before{content:'';position:absolute;left:-52px;top:59px;width:104px;height:2px;background:#3C5078;transform-origin:left;
+                      animation:growx .4s var(--snap) both;animation-delay:calc((var(--s) + var(--g) - .35) * 1s)}
+  .appr{position:absolute;left:84px;right:84px;top:560px;text-align:center;font-weight:600;font-size:26px;color:var(--pp)}
+  .appr b{color:var(--or);font-weight:700;margin-right:8px}
+
+  /* ---------- 5 reconciliation ---------- */
+  .stack{position:absolute;left:84px;top:196px}
+  .stack .was{font-size:104px;color:rgba(19,35,63,.3)}
+  .stack .now{font-size:158px;margin-top:2px}
+  .tbl{position:absolute;right:84px;top:214px;width:400px;background:var(--ink);color:var(--pp);border-radius:8px;padding:14px 20px 10px;box-shadow:0 18px 0 rgba(0,0,0,.18)}
+  .tbl h4{font-family:var(--mono);font-weight:500;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #2B4068}
+  .tr{display:grid;grid-template-columns:1fr 92px 92px 30px;font-family:var(--mono);font-size:19px;padding:8px 0;border-bottom:1px solid #223556;align-items:center}
+  .tr span:nth-child(2),.tr span:nth-child(3){text-align:right}
+  .tr b{text-align:right;font-family:var(--sans);font-size:21px}
+  .tr .y{color:#6FD3A8}.tr .n{color:var(--no)}
+  .tr.bad span{animation:flag .35s var(--out) both;animation-delay:calc((var(--s) + 3.3) * 1s)}
+  @keyframes flag{to{color:var(--no)}}
+
+  /* ---------- 6 tax assistant ---------- */
+  .tx{position:absolute;left:84px;top:196px;width:640px}
+  .tx .d{font-size:122px}
+  .tx p{font-weight:600;font-size:25px;line-height:1.38;margin-top:18px}
+  .grid{position:absolute;right:104px;top:184px;width:374px;height:352px;
+        background-image:linear-gradient(var(--ink),var(--ink));background-size:9px 9px;
+        -webkit-mask:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 11px),repeating-linear-gradient(0deg,#000 0 9px,transparent 9px 11px);-webkit-mask-composite:source-in;
+        mask:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 11px),repeating-linear-gradient(0deg,#000 0 9px,transparent 9px 11px);mask-composite:intersect;
+        background-color:var(--ink);animation:fill 2.6s linear both;animation-delay:calc((var(--s) + .9) * 1s)}
+  @keyframes fill{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+  .hits{position:absolute;right:104px;top:184px;width:374px;height:352px}
+  .hits i{position:absolute;width:9px;height:9px;background:var(--or);box-shadow:0 0 0 3px rgba(231,199,120,.55)}
+  .gcap{position:absolute;right:104px;top:546px;width:374px;font-family:var(--mono);font-size:14px;letter-spacing:.06em}
+
+  /* ---------- 7 also ---------- */
+  .also{position:absolute;left:84px;right:84px;top:196px}
+  .also .d{font-size:76px;white-space:nowrap;line-height:1.08}
+  .also .lab{color:var(--or);display:block;margin-bottom:18px}
+
+  /* ---------- 8 end ---------- */
+  .logo{display:inline-block;font-family:var(--disp);font-size:44px;line-height:70px;width:74px;height:74px;border:3px solid var(--or);color:var(--pp)}
+  .tag{font-weight:700;font-size:34px;margin-top:20px;color:var(--pp)}
+  .skills{font-weight:600;font-size:19px;color:var(--or);margin-top:16px}
+  .skills i{font-style:normal;color:#5F7397;margin:0 9px}
+  .url{display:inline-block;margin-top:30px;font-family:var(--mono);font-weight:500;font-size:28px;background:var(--or);color:var(--ink);padding:14px 28px}
+
+  /* ---------- player ---------- */
+  .prog{position:absolute;left:0;bottom:0;height:5px;background:var(--pp);mix-blend-mode:difference;z-index:20;animation:prog 54s linear both}
+  @keyframes prog{from{width:0}to{width:100%}}
+  .ctl{position:absolute;right:54px;top:20px;display:flex;gap:8px;z-index:21}
+  .ctl button{font:600 14px var(--sans);height:34px;padding:0 13px;border:1.5px solid rgba(255,255,255,.4);background:rgba(0,0,0,.45);color:#fff;cursor:pointer}
+  .ctl button:hover{border-color:var(--or)}
+  .ctl button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+  .capture .ctl,.capture .prog{display:none}
+  @media (prefers-reduced-motion: reduce){.stage *{animation-duration:.01s !important}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="stage" id="stage" role="region" aria-label="Animated introduction to Sairam Reddy">
+  <div class="ctl"><button id="play" aria-label="Pause">Pause</button><button id="again" aria-label="Replay">Replay</button></div>
+
+  <!-- 1 · name · 0–5 -->
+  <section class="sc first dark cm" style="--s:0"><i></i>
+    <div class="ctr" style="top:176px">
+      <div class="hi a fade" style="--d:.2">Hi, I’m</div>
+      <div class="d nm" style="margin-top:6px"><span class="mk"><span class="a lift pp" style="--d:.45">Sairam&nbsp;</span></span><span class="mk"><span class="a lift or" style="--d:.7">Reddy</span></span></div>
+      <div class="ul a growx" style="width:820px;--d:.35;transform-origin:center"></div>
+      <div class="meta a rise" style="--d:1.6">Financial Accountant<i>·</i>Around 6 years<i>·</i>Hyderabad, India</div>
+    </div>
+  </section>
+
+  <!-- 2 · what I do · 5–10.5 -->
+  <section class="sc dark cm" style="--s:5"><i></i>
+    <div class="paper"></div>
+    <div class="sideL">
+      <span class="lab a fade" style="--d:.7;color:#6B665C">What I do</span>
+      <div class="d" style="margin-top:18px"><span class="mk"><span class="a lift" style="--d:.8">I keep</span></span><span class="mk"><span class="a lift" style="--d:.95">the books</span></span></div>
+      <p class="a rise" style="--d:1.5">GST, TDS, payroll, audits and the month-end close.</p>
+    </div>
+    <div class="sideR">
+      <span class="lab" style="visibility:hidden">.</span>
+      <div class="d" style="margin-top:18px"><span class="mk"><span class="a lift pp" style="--d:2.1">And I build</span></span><span class="mk"><span class="a lift or" style="--d:2.25">the tools</span></span></div>
+      <p class="a rise" style="--d:2.8">that take the repetitive work off the team.</p>
+    </div>
+    <div class="seam a pop" style="--d:1.8">+</div>
+  </section>
+
+  <!-- 3 · result 1 · 10.5–18.5 -->
+  <section class="sc hot" style="--s:10.5">
+    <div class="rh"><span class="lab">Result 1 of 3</span></div>
+    <div class="rt a rise" style="--d:.5">Closing vendor bills every month-end</div>
+    <div class="brow" style="top:206px"><span class="k a fade" style="--d:.9">Before</span><div class="bar was a growx" style="--d:1"><span class="a fade" style="--d:1.7">about 20 hours, spread over three days</span></div></div>
+    <div class="brow" style="top:280px"><span class="k a fade" style="--d:2.3">Now</span><div class="bar now a growx" style="--d:2.4"></div><span class="v a fade" style="--d:2.9">about 3 hours, the same day</span></div>
+    <div class="d huge" style="top:368px"><span class="mk"><span class="a lift" style="--d:3.6">20 hours to <span class="pp">3.</span></span></span></div>
+    <div class="foot a rise" style="--d:4.6">80–100 vendor bills a month<i>·</i>built in Google Apps Script<i>·</i>zero API cost</div>
+  </section>
+
+  <!-- 4 · how it works · 18.5–26 -->
+  <section class="sc up dark cm" style="--s:18.5"><i></i>
+    <div class="rh" style="border-color:transparent"><span class="lab or">How it works</span></div>
+    <div class="rt a rise pp" style="--d:.5">From inbox to month-end report, automatically</div>
+    <div class="flow">
+      <div class="stp a pop" style="--d:.9;--g:1.4"><div class="bx"><span class="no">1</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="11" width="36" height="26" rx="3"/><path d="M7 13l17 13 17-13"/></svg></div><p>Bill arrives<br />by email</p></div>
+      <div class="stp a pop" style="--d:1.1;--g:2.3"><div class="bx"><span class="no">2</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l15 6v11c0 10-6 17-15 21-9-4-15-11-15-21V11z"/><path d="M17 24l5 5 9-10"/></svg></div><p>GST &amp; TDS<br />are checked</p></div>
+      <div class="stp a pop" style="--d:1.3;--g:3.2"><div class="bx"><span class="no">3</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="24" r="11"/><circle cx="30" cy="24" r="11"/></svg></div><p>Matched to the<br />card or bank line</p></div>
+      <div class="stp a pop" style="--d:1.5;--g:4.1"><div class="bx"><span class="no">4</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h24a4 4 0 0 1 4 4v32H14a4 4 0 0 1-4-4z"/><path d="M17 16h14M17 24h14M17 32h8"/></svg></div><p>Posted to<br />Zoho Books</p></div>
+      <div class="stp a pop" style="--d:1.7;--g:5"><div class="bx"><span class="no">5</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h17l8 8v30H12z"/><path d="M29 5v8h8M19 36V28M25 36V22M31 36V30"/></svg></div><p>Month-end<br />report ready</p></div>
+    </div>
+    <div class="appr a rise" style="--d:5.6"><b>✓</b>A person still approves every entry before it posts.</div>
+  </section>
+
+  <!-- 5 · result 2 · 26–34 -->
+  <section class="sc dg hot" style="--s:26">
+    <div class="rh"><span class="lab">Result 2 of 3</span></div>
+    <div class="rt a rise" style="--d:.5">Reconciling TDS for 250+ clients</div>
+    <div class="stack d">
+      <span class="mk"><span class="a lift was" style="--d:.9">4–5 days</span></span>
+      <span class="mk"><span class="a lift now" style="--d:2.6">5–6 hours</span></span>
+    </div>
+    <div class="tbl a rise" style="--d:1.2">
+      <h4><span>Books</span><span>vs Form 26AS</span></h4>
+      <div class="tr"><span>Client 014</span><span>18,400</span><span>18,400</span><b class="y a pop" style="--d:2.2">✓</b></div>
+      <div class="tr bad"><span>Client 027</span><span>6,250</span><span>6,520</span><b class="n a pop" style="--d:3.3">✕</b></div>
+      <div class="tr"><span>Client 033</span><span>41,000</span><span>41,000</span><b class="y a pop" style="--d:2.5">✓</b></div>
+      <div class="tr bad"><span>Client 048</span><span>9,900</span><span>—</span><b class="n a pop" style="--d:3.5">✕</b></div>
+      <div class="tr" style="border:0"><span>Client 052</span><span>27,300</span><span>27,300</span><b class="y a pop" style="--d:2.8">✓</b></div>
+    </div>
+    <div class="foot a rise" style="--d:4.4">Line-by-line checking, replaced by a short review list<i>·</i>sample data</div>
+  </section>
+
+  <!-- 6 · result 3 · 34–41.5 -->
+  <section class="sc hot" style="--s:34">
+    <div class="rh"><span class="lab">Result 3 of 3</span></div>
+    <div class="rt a rise" style="--d:.5">A private AI assistant for Indian income tax</div>
+    <div class="tx">
+      <div class="d"><span class="mk"><span class="a lift" style="--d:.9">It reads all</span></span><span class="mk"><span class="a lift pp" style="--d:1.1">1,088 pages</span></span></div>
+      <p class="a rise" style="--d:2">of the Income-tax Act and Rules, then answers with the exact section the answer came from.</p>
+      <p class="a rise" style="--d:3.4;font-size:21px">Runs on my own computer. Nothing leaves it.</p>
+    </div>
+    <div class="grid"></div>
+    <div class="hits">
+      <i class="a pop" style="left:44px;top:33px;--d:3.7"></i><i class="a pop" style="left:198px;top:66px;--d:3.85"></i><i class="a pop" style="left:319px;top:22px;--d:4"></i>
+      <i class="a pop" style="left:110px;top:154px;--d:4.1"></i><i class="a pop" style="left:264px;top:176px;--d:4.2"></i><i class="a pop" style="left:22px;top:242px;--d:4.3"></i>
+      <i class="a pop" style="left:176px;top:286px;--d:4.4"></i><i class="a pop" style="left:341px;top:264px;--d:4.5"></i><i class="a pop" style="left:88px;top:330px;--d:4.6"></i>
+    </div>
+    <div class="gcap a fade" style="--d:3.6">each square = one page</div>
+  </section>
+
+  <!-- 7 · also · 41.5–47 -->
+  <section class="sc up dark cm" style="--s:41.5"><i></i>
+    <div class="also">
+      <span class="lab a fade" style="--d:.5">And the rest</span>
+      <div class="d">
+        <span class="mk"><span class="a lift pp" style="--d:.7">Leads a finance team of four.</span></span>
+        <span class="mk"><span class="a lift or" style="--d:1.5">Books of a 6–7 crore business.</span></span>
+        <span class="mk"><span class="a lift pp" style="--d:2.3">B.Com. CA Inter, Group I cleared.</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · end · 47–54 -->
+  <section class="sc dark cm" style="--s:47"><i></i>
+    <div class="ctr" style="top:112px">
+      <span class="logo a pop" style="--d:.5">SR</span>
+      <div class="d nm" style="font-size:132px;margin-top:20px"><span class="mk"><span class="a lift pp" style="--d:.8">Sairam&nbsp;</span></span><span class="mk"><span class="a lift or" style="--d:1">Reddy</span></span></div>
+      <div class="ul a growx" style="width:640px;--d:1.2;transform-origin:center"></div>
+      <div class="tag a rise" style="--d:1.7">The accountant who builds the tools.</div>
+      <div class="skills a rise" style="--d:2.2">Zoho Books<i>·</i>TallyPrime<i>·</i>GST &amp; TDS<i>·</i>Payroll<i>·</i>Google Apps Script<i>·</i>Python<i>·</i>Claude Code</div>
+      <span class="url a pop" style="--d:2.9">abaasairam-ai.github.io</span>
+    </div>
+  </section>
+
+  <div class="prog"></div>
+</div></div>
+<script>
+(function(){
+  var stage = document.getElementById('stage'), q = new URLSearchParams(location.search);
+  function fit(){ stage.style.transform = 'scale(' + Math.min(innerWidth / 1280, innerHeight / 720) + ')'; }
+  addEventListener('resize', fit); fit();
+  if(q.has('capture')) stage.classList.add('capture');
+  var play = document.getElementById('play');
+  play.addEventListener('click', function(){
+    var p = stage.classList.toggle('paused');
+    play.textContent = p ? 'Play' : 'Pause'; play.setAttribute('aria-label', p ? 'Play' : 'Pause');
+  });
+  document.getElementById('again').addEventListener('click', function(){ location.reload(); });
+})();
+</script>
+</body>
+</html>

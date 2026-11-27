@@ -8,7 +8,7 @@
 <meta name="description" content="Rebuilt interface demos for ten finance systems. All data on these pages is invented." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="demo.css" />
 <style>
   .grid{display:grid;gap:12px;margin-top:18px}
@@ -22,6 +22,10 @@
   a.item .d{color:var(--muted);font-size:12.5px;margin-top:5px}
   a.item .m{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:8px;
             padding-top:8px;border-top:1px solid var(--line)}
+  a.item{background:#FFFDF8;border-color:#C6C0B0;border-radius:4px}
+  a.item:hover{border-color:#13233F}
+  a.item .n{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:20px;color:#13233F}
+  a.item .n span.r{color:#946A14}
 </style>
 </head>
 <body class="skin-ui">
@@ -50,72 +54,72 @@
 
       <a class="item" href="recon-app.html">
         <div class="n">Reconciliation suite <span class="r">recon-app</span></div>
-        <div class="d">Books against Form 26AS across 27 deductors. Per-TAN allocation solved as an
+        <div class="d">Books against Form 26AS for the 250+ clients that deduct TDS. Per-TAN allocation solved as an
           assignment problem, deductor identity resolved by confidence-weighted ranking.</div>
-        <div class="m">40,700 lines · 28 test files · FastAPI + React</div>
+        <div class="m">FastAPI + React</div>
       </a>
 
       <a class="item" href="revenue-dashboard.html">
         <div class="n">Revenue recognition <span class="r">revenue-dashboard</span></div>
         <div class="d">Works out what was actually earned in the period and writes the journals.
           Posts back only when someone clicks.</div>
-        <div class="m">29,800 lines · 23 test files · Python + Next.js</div>
+        <div class="m">Python + Next.js</div>
       </a>
 
       <a class="item" href="api-layer.html">
         <div class="n">Billing API <span class="r">api-layer</span></div>
         <div class="d">Subscription lifecycle and invoicing. Deny-by-default authorisation, money as
           a string, imports that preview before they commit.</div>
-        <div class="m">14,600 lines · 13 test files · NestJS + Prisma</div>
+        <div class="m">NestJS + Prisma</div>
       </a>
 
       <a class="item" href="crm-app.html">
         <div class="n">CRM <span class="r">crm-app</span></div>
         <div class="d">Pipeline, contacts and invoicing for a professional-services practice.
           Broad, and honestly untested.</div>
-        <div class="m">9,600 lines · no tests · Express + SQLite/Postgres</div>
+        <div class="m">Express + SQLite/Postgres</div>
       </a>
 
       <a class="item" href="user-access.html">
         <div class="n">Access register <span class="r">user-access</span></div>
         <div class="d">Who has access to what, answered before anyone asks. Surfaces leavers with
           grants still open.</div>
-        <div class="m">6,300 lines · 12 test files · Next.js + Prisma</div>
+        <div class="m">Next.js + Prisma</div>
       </a>
 
       <a class="item" href="invoice-extractor.html">
         <div class="n">Invoice extractor <span class="r">invoice-extractor</span></div>
         <div class="d">Vendor invoice PDF to checked Excel. Validates the GST rate and the GSTIN
           checksum, and writes nothing until Export.</div>
-        <div class="m">4,200 lines · ships as a Windows .exe</div>
+        <div class="m">ships as a Windows .exe</div>
       </a>
 
       <a class="item" href="asset-register.html">
         <div class="n">Asset register <span class="r">asset-register</span></div>
         <div class="d">Employees register their own device through a public form; admins search and
           export behind a sign-in.</div>
-        <div class="m">2,700 lines · no tests · Next.js 16 + Prisma</div>
+        <div class="m">Next.js 16 + Prisma</div>
       </a>
 
       <a class="item" href="tds-refund-checker.html">
         <div class="n">TDS refund checker <span class="r">tds-refund-checker</span></div>
         <div class="d">Finds cash sitting in unused challans across two government portals. Drives
           real Chrome because they block automation.</div>
-        <div class="m">2,300 lines · Python + real Chrome</div>
+        <div class="m">Python + real Chrome</div>
       </a>
 
       <a class="item" href="subscriptions-app.html">
         <div class="n">Subscriptions dashboard <span class="r">subscriptions-app</span></div>
         <div class="d">Renewal tracking with a payment-deadline auto-lock. Kept as the earlier
           version of what the Billing API became.</div>
-        <div class="m">2,100 lines · Express + vanilla JS</div>
+        <div class="m">Express + vanilla JS</div>
       </a>
 
       <a class="item" href="gst-tds-consolidator.html">
         <div class="n">GST portal consolidator <span class="r">gst-tds-consolidator</span></div>
         <div class="d">Twelve months of a portal that shows one at a time. Checkpoints each month so
           a logout resumes instead of restarting.</div>
-        <div class="m">1,500 lines · Python + Playwright</div>
+        <div class="m">Python + Playwright</div>
       </a>
 
     </div>
